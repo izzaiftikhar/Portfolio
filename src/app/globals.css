@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F9F9;
+  --foreground: #1C2B3C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--t-bg, var(--background));
+  color: var(--t-text, var(--foreground));
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text;
+}
+/* ===== Theme system ===== */
+.admin-shell {
+  --t-bg: #F7F9F9; --t-card: #EBEFF0; --t-secondary: #FFFFFF;
+  --t-accent: #1C2B3C; --t-accent-hover: #4B5C6C; --t-on-accent: #FFFFFF;
+  --t-text: #1C2B3C; --t-muted: #676A70; --t-subtle: #4B5C6C;
+  --t-border: #C6C7BD; --t-stone: #C6C7BD; --t-white: #FFFFFF;
+  --t-glow: transparent;
+}
+
+.contact-band { background-color: #1C2B3C; color: #FFFFFF; }
+
+html[data-theme]:not([data-theme="classic"]) {
+  & body { background: var(--t-bg); color: var(--t-text); }
+  & .contact-band { background-color: var(--t-card); color: var(--t-text); }
+
+  & .bg-\[\#F7F9F9\] { background-color: var(--t-bg); }
+  & .bg-\[\#EBEFF0\] { background-color: var(--t-card); }
+  & .bg-white { background-color: var(--t-secondary); }
+  & .bg-\[\#1C2B3C\] { background-color: var(--t-accent); }
+
+  & .text-white { color: var(--t-white); }
+  & .text-\[\#1C2B3C\] { color: var(--t-text); }
+  & .text-\[\#676A70\] { color: var(--t-muted); }
+  & .text-\[\#4B5C6C\] { color: var(--t-subtle); }
+  & .text-\[\#C6C7BD\] { color: var(--t-stone); }
+
+  & .border-\[\#C6C7BD\] { border-color: var(--t-border); }
+  & .divide-\[\#C6C7BD\] > :not(:last-child) { border-color: var(--t-border); }
+
+  & .bg-\[\#1C2B3C\].text-white { color: var(--t-on-accent); }
+  & .bg-\[\#1C2B3C\].text-white:hover { box-shadow: 0 0 24px var(--t-glow); }
+
+  & .hover\:bg-\[\#4B5C6C\]:hover { background-color: var(--t-accent-hover); }
+  & .hover\:bg-\[\#EBEFF0\]:hover { background-color: var(--t-card); }
+  & .hover\:text-\[\#4B5C6C\]:hover { color: var(--t-subtle); }
+  & .hover\:text-\[\#1C2B3C\]:hover { color: var(--t-text); }
 }

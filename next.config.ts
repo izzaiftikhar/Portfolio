@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Old static homepage. Uncomment to switch back.
+  // async rewrites() {
+  //   return {
+  //     beforeFiles: [{ source: "/", destination: "/portfolio.html" }],
+  //   };
+  // },
 };
 
 export default nextConfig;
